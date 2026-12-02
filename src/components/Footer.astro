@@ -3,198 +3,113 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-container">
-    <div class="footer-top">
-      <div class="footer-brand-col">
-        <div class="footer-brand">
-          <img
-            src="/brand-avatar.png"
-            alt="ZeroCruft Logo"
-            width="28"
-            height="28"
-            class="footer-avatar"
-          />
-          <span class="footer-name">ZeroCruft</span>
-        </div>
-        <p class="text-footnote footer-tagline">
-          Anti-bloat engineering, testing under constraints, terminal receipts, and squeezing maximum utility out of Linux and raw silicon.
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img
+        src="/brand-avatar.png"
+        alt="ZeroCruft"
+        width="32"
+        height="32"
+        class="footer-avatar"
+      />
+      <div>
+        <div class="footer-name">ZeroCruft</div>
+        <p class="footer-desc">
+          Cozy, realistic survival Minecraft adventures with the Conquest resource pack.
         </p>
       </div>
-
-      <div class="footer-links-grid">
-        <div class="footer-col">
-          <h4 class="footer-heading">Platform</h4>
-          <ul class="footer-links">
-            <li><a href="/#manifesto" class="footer-link">Manifesto</a></li>
-            <li><a href="/#guides" class="footer-link">Companion Guides</a></li>
-            <li><a href="/rss.xml" class="footer-link">RSS Feed</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Channel & AI</h4>
-          <ul class="footer-links">
-            <li>
-              <a
-                href="https://www.youtube.com/@zerocruft"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="footer-link"
-              >
-                YouTube (@zerocruft)
-              </a>
-            </li>
-            <li><a href="/llms.txt" class="footer-link font-mono">llms.txt (GEO)</a></li>
-            <li><a href="/llms-full.txt" class="footer-link font-mono">llms-full.txt</a></li>
-            <li><a href="/sitemap-index.xml" class="footer-link font-mono">sitemap.xml</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Contact</h4>
-          <ul class="footer-links">
-            <li>
-              <a href="mailto:zerocruft@proton.me" class="footer-link font-mono">
-                zerocruft@proton.me
-              </a>
-            </li>
-            <li><span class="footer-note font-mono text-footnote color-tertiary">Strict Zero-Sponsor Integrity</span></li>
-          </ul>
-        </div>
-      </div>
     </div>
 
-    <div class="footer-bottom">
-      <div class="footer-meta">
-        <span class="text-footnote">© {currentYear} ZeroCruft. All receipts reproducible.</span>
-      </div>
-      <div class="footer-badges">
-        <span class="pill font-mono text-footnote">0 kB Client JS</span>
-        <span class="pill font-mono text-footnote">Cloudflare Edge</span>
-      </div>
+    <div class="footer-links">
+      <a href="/#videos" class="footer-link">Videos</a>
+      <a href="/#mods" class="footer-link">Mod List</a>
+      <a href="/#shaders" class="footer-link">Shaders</a>
+      <a href="/#setup" class="footer-link">Setup</a>
+      <a
+        href="https://www.youtube.com/@zerocruft"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link footer-yt"
+      >
+        YouTube
+      </a>
     </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span class="font-mono">© {currentYear} ZeroCruft</span>
+    <span class="footer-note">Built with Astro, React &amp; Lenis</span>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    margin-top: auto;
-    background: #06080b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    padding-top: var(--space-12);
-    padding-bottom: var(--space-8);
+    border-top: 1px solid var(--border-subtle);
+    background-color: oklch(0.14 0.012 55);
+    padding-block: 48px 32px;
+    margin-top: 40px;
   }
 
-  .footer-container {
+  .footer-inner {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
-  }
-
-  .footer-top {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
-  }
-
-  @media (min-width: 768px) {
-    .footer-top {
-      grid-template-columns: 320px 1fr;
-    }
-  }
-
-  .footer-brand-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .footer-brand {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: 14px;
   }
 
   .footer-avatar {
-    border-radius: 50%;
+    border-radius: 8px;
+    border: 1px solid var(--border-medium);
   }
 
   .footer-name {
-    font-size: 1.125rem;
     font-weight: 700;
-    line-height: 24px;
-    color: var(--color-text-primary);
+    font-size: 1rem;
   }
 
-  .footer-tagline {
-    font-size: 0.8125rem;
-    line-height: 20px;
-    max-width: 280px;
-  }
-
-  .footer-links-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: var(--space-6);
-  }
-
-  .footer-heading {
-    font-size: 0.75rem;
-    line-height: 16px;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-tertiary);
-    margin-bottom: var(--space-3);
+  .footer-desc {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
   }
 
   .footer-links {
-    list-style: none;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    flex-wrap: wrap;
+    gap: 18px;
   }
 
   .footer-link {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-    transition: var(--spring-micro);
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 var(--space-1);
-    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   .footer-link:hover {
-    color: var(--color-text-primary);
+    color: var(--text-primary);
   }
 
-  .footer-note {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 var(--space-1);
-    font-size: 0.8125rem;
-  }
-
-  .color-tertiary {
-    color: var(--color-text-tertiary);
+  .footer-yt {
+    color: var(--accent);
+    font-weight: 600;
   }
 
   .footer-bottom {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    padding-top: var(--space-6);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  .footer-badges {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+    gap: 12px;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
   }
 </style>

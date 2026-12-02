@@ -1,358 +1,185 @@
-/* ==========================================================================
-   ZeroCruft Design System
-   Apple HIG & Fluid Interface Engineering Standard
-   8pt Spatial Grid | Dark-Mode Layered Surfaces | Mathematical Springs
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Strict 8pt Spatial Scale (4, 8, 12, 16, 24, 32, 40, 48, 56, 64px) */
-  --space-1: 4px;   /* Half-unit */
-  --space-2: 8px;   /* 1 unit */
-  --space-3: 12px;
-  --space-4: 16px;  /* 2 units */
-  --space-5: 24px;  /* 3 units */
-  --space-6: 24px;  /* 3 units */
-  --space-8: 32px;  /* 4 units */
-  --space-10: 40px; /* 5 units */
-  --space-12: 48px; /* 6 units */
-  --space-14: 56px; /* 7 units */
-  --space-16: 64px; /* 8 units */
+  /* Warm Hearthstone & Timber Palette (OKLCH) */
+  --bg-base: oklch(0.16 0.014 55);
+  --bg-surface: oklch(0.20 0.016 55);
+  --bg-elevated: oklch(0.24 0.018 55);
+  --bg-interactive: oklch(0.28 0.020 55);
 
-  /* 100% Solid Deep Obsidian Canvas (Zero Translucency Bleed) */
-  --color-canvas: #08090c;
-  --surface-0: #08090c;
-  --surface-1: #0e1017;
-  --surface-2: #141722;
-  --surface-3: #1b1f2e;
-  --surface-code: #06080d;
+  /* Text */
+  --text-primary: oklch(0.94 0.015 80);
+  --text-secondary: oklch(0.75 0.018 75);
+  --text-muted: oklch(0.60 0.016 70);
 
-  --color-surface-1: var(--surface-1);
-  --color-surface-1-solid: var(--surface-1);
-  --color-surface-2: var(--surface-2);
-  --color-surface-2-solid: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-surface-code: var(--surface-code);
+  /* Single Locked Accent: Lantern Amber */
+  --accent: oklch(0.76 0.16 68);
+  --accent-hover: oklch(0.82 0.15 70);
+  --accent-soft: oklch(0.76 0.16 68 / 0.14);
+  --accent-border: oklch(0.76 0.16 68 / 0.32);
 
-  /* Translucent Liquid Glass Borders */
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
-  --border-focus: 1px solid rgba(255, 255, 255, 0.22);
-  --highlight-inner: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
-  --shadow-elevated: 0 16px 32px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  /* Secondary Status Tint: Pine Moss */
+  --moss: oklch(0.68 0.11 142);
+  --moss-soft: oklch(0.68 0.11 142 / 0.14);
 
-  /* Typography Colors (Apple HIG Opacity Scale) */
-  --color-text-primary: rgba(255, 255, 255, 0.95);
-  --color-text-secondary: rgba(235, 235, 245, 0.65);
-  --color-text-tertiary: rgba(235, 235, 245, 0.38);
+  /* Borders */
+  --border-subtle: oklch(0.94 0.015 80 / 0.08);
+  --border-medium: oklch(0.94 0.015 80 / 0.15);
 
-  /* Accents */
-  --color-accent: oklch(0.72 0.18 145);          /* Chroma-damped Emerald */
-  --color-accent-hover: oklch(0.76 0.19 145);
-  --color-accent-subtle: oklch(0.72 0.18 145 / 0.12);
-  --color-accent-border: oklch(0.72 0.18 145 / 0.28);
-  --color-youtube: oklch(0.63 0.22 25);
-  --color-youtube-subtle: oklch(0.63 0.22 25 / 0.12);
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Font Stacks */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Geist", -system-ui, sans-serif;
-  --font-mono: "SF Mono", "Geist Mono", "JetBrains Mono", Menlo, Consolas, Monaco, monospace;
-
-  /* Mathematically Calibrated Spring Physics */
-  /* Micro: 180ms critically damped for buttons and switches */
-  --spring-micro: all 180ms cubic-bezier(0.2, 0, 0, 1);
-  /* Nav: 300ms slight cushion for hover states and cards */
-  --spring-nav: all 300ms cubic-bezier(0.16, 1.0, 0.3, 1.0);
-  /* Pop: 350ms 2.8% overshoot for badges and emphasis */
-  --spring-pop: all 350ms cubic-bezier(0.16, 1.0, 0.3, 1.028);
-
-  /* Continuous Curvature (G2 Squircles) */
+  /* Radii (Consistent 12px-16px system) */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-full: 9999px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+
+  /* Semantic Z-Index */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-header: 50;
+  --z-toast: 60;
 }
 
-/* Base Reset & Box Sizing */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
 html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
   font-family: var(--font-sans);
-  background-color: #08090c !important;
-  color: var(--color-text-primary);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
-  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Handled by Lenis */
 }
 
 body {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  background-color: #08090c !important;
-  background-image: none !important;
-  opacity: 1 !important;
+  overflow-x: hidden;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
 }
 
-#main-content,
-.site-header,
-.site-footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Accessibility: Respect Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Apple HIG Dynamic Typography Scale */
-h1, .text-large-title {
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
+h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
-  color: var(--color-text-primary);
+  text-wrap: balance;
+  color: var(--text-primary);
 }
 
-h2, .text-title-1 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--color-text-primary);
+p {
+  text-wrap: pretty;
+  max-width: 68ch;
 }
 
-h3, .text-title-2 {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--color-text-primary);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-h4, .text-headline {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
 }
 
-p, .text-body {
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: -0.015em;
-  color: var(--color-text-secondary);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.text-subhead {
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--color-text-secondary);
-}
-
-.text-footnote {
-  font-size: 0.8125rem;
-  line-height: 1.35;
-  letter-spacing: -0.005em;
-  color: var(--color-text-tertiary);
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 
 .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Common Layout Elements */
-.container {
-  width: 100%;
-  max-width: 1080px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--space-4);
-  padding-right: var(--space-4);
-}
-
-@media (min-width: 640px) {
-  .container {
-    padding-left: var(--space-6);
-    padding-right: var(--space-6);
-  }
-}
-
-/* Apple HIG Interactive Touch Target Rules */
-a, button {
-  touch-action: manipulation;
-  color: inherit;
-  text-decoration: none;
-}
-
-/* Surface Containers & Hairline Boundaries */
-.surface-panel {
-  background: var(--surface-1);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  transition: var(--spring-nav);
-}
-
-.surface-panel:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-/* Interactive Buttons (Min 44x44pt click target) */
+/* Tactile Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 8px;
   min-height: 44px;
-  min-width: 44px;
-  padding: 0 var(--space-5);
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
   font-weight: 600;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  border: none;
-  transition: var(--spring-micro);
-  user-select: none;
+  font-size: 0.9375rem;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  background: #ffffff;
-  color: #000000;
+  background-color: var(--accent);
+  color: oklch(0.14 0.02 55);
 }
 
 .btn-primary:hover {
-  background: rgba(255, 255, 255, 0.88);
-}
-
-.btn-youtube {
-  background: var(--color-youtube);
-  color: #ffffff;
-}
-
-.btn-youtube:hover {
-  background: #ff4747;
-  color: #ffffff;
+  background-color: var(--accent-hover);
+  box-shadow: 0 8px 24px oklch(0.76 0.16 68 / 0.22);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--color-text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-medium);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.20);
+  background-color: var(--bg-interactive);
+  border-color: var(--accent-border);
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--color-text-secondary);
-  border: 1px solid transparent;
+/* Scroll reveal utility */
+.reveal-section {
+  padding-block: 80px;
 }
 
-.btn-ghost:hover {
-  color: var(--color-text-primary);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-/* Badge / Technical Tags */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 32px;
-  padding: 0 var(--space-3);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-text-secondary);
-}
-
-.pill-accent {
-  background: var(--color-accent-subtle);
-  border-color: var(--color-accent-border);
-  color: var(--color-accent);
-}
-
-.pill-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: currentColor;
-}
-
-/* High-Contrast Code Snippets & Receipts */
-.receipt-wrapper {
-  background: #06080d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.receipt-status-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 40px;
-  padding: 0 var(--space-4);
-  background: rgba(255, 255, 255, 0.02);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-.receipt-stream {
-  padding: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.6;
-  color: #e6edf3;
-  overflow-x: auto;
-}
-
-/* Off-thread GPU Scroll-Driven Animation (Zero-JS) */
-@keyframes surface-reveal {
-  from {
-    opacity: 0.85;
-    transform: translateY(6px);
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .reveal-section {
+    padding-block: 56px;
   }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-reveal {
-      animation: surface-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 30%;
-    }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
